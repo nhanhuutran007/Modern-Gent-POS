@@ -58,9 +58,13 @@ Bước 2 — Cài đặt thư viện phụ thuộc (Composer):
 
     composer install
 
-Bước 3 — Cấu hình kết nối cơ sở dữ liệu:
+Bước 3 — Cấu hình kết nối cơ sở dữ liệu và Mail Server:
 
-Chỉnh sửa file `config/db.php` với thông tin host, tên database, username và password phù hợp với môi trường triển khai. Bạn cũng nên cấu hình đúng tài khoản email gửi thông báo tại hệ thống.
+- **Database**: Chỉnh sửa file `config/db.php` với thông tin host, tên database, username và password phù hợp với môi trường triển khai.
+- **SMTP Email**: Chỉnh sửa file `config/mail.php` để hệ thống có thể gửi email (cấp tài khoản, quên mật khẩu):
+  - `MAIL_USERNAME`: Điền địa chỉ Gmail của bạn.
+  - `MAIL_PASSWORD`: Điền **Mật khẩu Ứng dụng (App Password)** sinh từ tài khoản Google của bạn (Lưu ý: Không dùng mật khẩu đăng nhập gốc).
+  - `MAIL_FROM_ADDRESS`: Điền lại số Gmail của bạn để làm địa chỉ người gửi mặc định.
 
 Bước 4 — Truy cập hệ thống:
 
