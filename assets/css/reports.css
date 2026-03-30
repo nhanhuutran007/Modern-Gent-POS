@@ -1,0 +1,46 @@
+/* =============================================
+   reports.css – Styles for Admin Reports page
+   ============================================= */
+
+/* Chart containers */
+.report-chart-wrapper {
+    position: relative;
+    height: 280px;
+}
+
+.report-donut-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 320px;
+}
+
+/* Stat cards – slightly taller for breathing room */
+.report-stat-card .card-body {
+    padding: 1.25rem 1.5rem;
+}
+
+.report-stat-card h2 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 0;
+}
+
+/* Orders table – order number link */
+.order-number-btn {
+    font-family: var(--bs-font-monospace, monospace);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* Empty-state placeholder */
+.empty-state-placeholder {
+    padding: 3rem 1rem;
+    color: #aaa;
+    text-align: center;
+}
+
+.empty-state-placeholder i {
+    opacity: 0.2;
+    display: block;
+    margin-bottom: 0.75rem;
+}

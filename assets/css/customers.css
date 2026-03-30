@@ -1,0 +1,38 @@
+/* ==============================================
+   customers.css – Styles for Customer pages
+   ============================================== */
+
+/* Membership tier badge */
+.member-tier-badge {
+    cursor: help;
+    font-size: 0.8rem;
+    padding: 5px 10px;
+    letter-spacing: 0.5px;
+}
+
+/* Tier tooltip/popover styling */
+.tier-tooltip .tooltip-inner {
+    max-width: 220px;
+    text-align: left;
+    white-space: pre-line;
+    font-size: 0.82rem;
+    line-height: 1.6;
+    padding: 8px 12px;
+    background: #1e293b;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.tier-tooltip .tooltip-arrow::before {
+    border-top-color: #1e293b;
+}
+
+/* Customer detail view */
+.customer-detail-card {
+    border-left: 4px solid #0d6efd;
+}
+
+/* Quick-edit and action buttons in table */
+.customer-actions .btn {
+    padding: 0.2rem 0.45rem;
+}

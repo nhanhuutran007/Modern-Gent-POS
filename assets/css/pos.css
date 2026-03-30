@@ -1,0 +1,205 @@
+/* ============================================================
+ * Customer Search Dropdown
+ * ============================================================ */
+.customer-phone-wrapper {
+    position: relative;
+}
+
+.customer-dropdown {
+    position: absolute;
+    top: calc(100% + 2px);
+    left: 0;
+    right: 0;
+    background: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+    z-index: 1050;
+    max-height: 260px;
+    overflow-y: auto;
+}
+
+.customer-dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 14px;
+    cursor: pointer;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background 0.15s;
+}
+
+.customer-dropdown-item:last-child {
+    border-bottom: none;
+}
+
+.customer-dropdown-item:hover,
+.customer-dropdown-item.active {
+    background: #f0f6ff;
+}
+
+.customer-dropdown-item .cdi-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.customer-dropdown-item .cdi-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.customer-dropdown-item .cdi-name {
+    font-weight: 600;
+    font-size: 0.88rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.customer-dropdown-item .cdi-phone {
+    font-size: 0.78rem;
+    color: #6c757d;
+}
+
+.customer-dropdown-empty {
+    padding: 12px 14px;
+    color: #6c757d;
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+/* New customer hint */
+.new-customer-hint {
+    background: #fffbeb;
+    border: 1px dashed #f59e0b;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    color: #92400e;
+    margin-bottom: 10px;
+}
+
+/* ============================================================
+ * Toast Notification System
+ * ============================================================ */
+#toastContainer {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+}
+
+/* Toast base */
+.pos-toast {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 300px;
+    max-width: 400px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: #fff;
+    pointer-events: all;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+
+    /* Trạng thái ban đầu: ẩn bên phải */
+    transform: translateX(130%);
+    opacity: 0;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease;
+}
+
+/* Trượt vào */
+.pos-toast.show {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+/* Trượt ra */
+.pos-toast.hide {
+    transform: translateX(130%);
+    opacity: 0;
+    transition: transform 0.35s ease-in, opacity 0.3s ease;
+}
+
+/* Màu theo loại */
+.pos-toast.toast-success {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+}
+
+.pos-toast.toast-error {
+    background: linear-gradient(135deg, #ef4444, #b91c1c);
+}
+
+.pos-toast.toast-warning {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+}
+
+.pos-toast.toast-info {
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+}
+
+/* Các phần tử bên trong */
+.pos-toast .toast-icon {
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.pos-toast .toast-body {
+    flex: 1;
+    line-height: 1.45;
+}
+
+.pos-toast .toast-close {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1rem;
+    cursor: pointer;
+    padding: 0;
+    margin-left: 4px;
+    flex-shrink: 0;
+}
+
+.pos-toast .toast-close:hover {
+    color: #fff;
+}
+
+/* Thanh tiến trình đếm ngược */
+.pos-toast .toast-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.45);
+    border-radius: 0 0 12px 12px;
+    animation: toastProgress 5s linear forwards;
+}
+
+@keyframes toastProgress {
+    from {
+        width: 100%;
+    }
+
+    to {
+        width: 0%;
+    }
+}

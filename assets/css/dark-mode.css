@@ -1,0 +1,54 @@
+/* Sidebar Dark Mode Styles */
+[data-theme="dark"] .sidebar {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5) !important;
+}
+
+[data-theme="dark"] .sidebar .menu-item {
+    color: var(--text-secondary) !important;
+}
+
+[data-theme="dark"] .sidebar .menu-item:hover {
+    background: var(--bg-tertiary) !important;
+}
+
+[data-theme="dark"] .sidebar .menu-item.active {
+    background: var(--bg-tertiary) !important;
+    color: var(--secondary-color) !important;
+}
+
+[data-theme="dark"] .sidebar-logo span {
+    color: var(--text-secondary) !important;
+}
+
+/* Button styles for dark mode */
+[data-theme="dark"] .btn-light {
+    background-color: var(--btn-light-bg) !important;
+    color: var(--btn-light-text) !important;
+    border-color: var(--border-color) !important;
+}
+
+[data-theme="dark"] .btn-light:hover {
+    background-color: var(--bg-tertiary) !important;
+}
+
+/* Dropdown dark mode */
+[data-theme="dark"] .dropdown-menu {
+    background-color: var(--card-bg) !important;
+    border-color: var(--border-color) !important;
+}
+
+[data-theme="dark"] .dropdown-item {
+    color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .dropdown-item:hover {
+    background-color: var(--bg-tertiary) !important;
+}
+
+[data-theme="dark"] .dropdown-item-text {
+    color: var(--text-secondary) !important;
+}
+
+[data-theme="dark"] .dropdown-divider {
+    border-color: var(--border-color) !important;
+}

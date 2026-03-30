@@ -1,0 +1,101 @@
+Tên đề tài: Thiết kế và xây dựng hệ thống quản lý bán hàng tại quầy (Point of Sale) chuyên biệt cho chuỗi cửa hàng thời trang nam Modern Gent.
+
+I. TỔNG QUAN ĐỀ TÀI:
+Ứng dụng web được xây dựng nhằm mục đích quản lý các hoạt động vận hành tại quầy cho các cửa hàng bán lẻ thời trang nam (bao gồm quần áo, giày dép và phụ kiện cao cấp). Hệ thống tập trung vào hiệu suất xử lý giao dịch thực tế, quản lý kho hàng chặt chẽ và bảo mật dữ liệu nhân sự.
+
+Người dùng hệ thống:
+
+Quản trị viên (Admin): Toàn quyền kiểm soát hệ thống, thiết lập cấu hình, quản lý nhân viên, định giá sản phẩm và xem báo cáo tài chính sâu (lợi nhuận).
+
+Nhân viên bán hàng (Staff): Thực hiện bán hàng, tra cứu tồn kho, quản lý thông tin khách hàng và xem báo cáo doanh số cá nhân. Lưu ý: Khách mua hàng không có quyền truy cập vào hệ thống này.
+
+II. CÁC PHÂN HỆ CHỨC NĂNG CHI TIẾT
+1. Phân hệ Quản lý Tài khoản & Bảo mật
+Đây là phân hệ nền tảng, đảm bảo tính xác thực và phân quyền nghiêm ngặt theo yêu cầu của môn học:
+
+Tài khoản hệ thống: Tài khoản admin/admin được khởi tạo mặc định trong Database. Admin có thể đổi mật khẩu ngay sau lần đăng nhập đầu tiên.
+
+Quy trình cấp quyền nhân viên:
+
+Admin tạo tài khoản bằng cách nhập: Họ tên đầy đủ và địa chỉ Gmail.
+
+Hệ thống tự động phát sinh một Token xác thực ngẫu nhiên và gửi link đăng nhập qua email cho nhân viên.
+
+Ràng buộc Link 1 phút: Link trong email chỉ có hiệu lực đúng 60 giây kể từ thời điểm gửi. Nếu quá hạn, hệ thống phải hiển thị thông báo yêu cầu Admin cấp lại link mới.
+
+Logic Đăng nhập:
+
+Username: Trích xuất từ phần tiền tố của Gmail (Ví dụ: nguyenvana@gmail.com -> Username là nguyenvana).
+
+Mật khẩu tạm thời: Sử dụng mã số sinh viên của trưởng nhóm viết thường.
+
+Cảnh báo truy cập: Nếu nhân viên mới cố tình truy cập trực tiếp trang login.php thay vì click qua link email, hệ thống sẽ chặn và hiển thị thông báo: "Vui lòng đăng nhập bằng cách nhấp vào liên kết trong email của bạn".
+
+Quy trình đổi mật khẩu cưỡng bách: Ngay sau khi đăng nhập thành công qua link email lần đầu, nhân viên bị chuyển hướng trực tiếp đến trang đổi mật khẩu. Toàn bộ các menu khác sẽ bị vô hiệu hóa cho đến khi mật khẩu mới được thiết lập thành công.
+
+Quản trị nhân sự: Admin xem danh sách nhân viên theo dạng lưới (Grid) hoặc danh sách (List), hiển thị: Ảnh đại diện, họ tên, email, trạng thái (Active/Inactive/Locked). Admin có quyền: Khóa tài khoản (khi nhân viên nghỉ việc), Gửi lại email kích hoạt, Xem hiệu suất bán hàng của từng cá nhân.
+
+2. Phân hệ Quản lý Danh mục & Sản phẩm (Dành riêng cho Admin)
+Đặc thù ngành thời trang nam yêu cầu quản lý chi tiết:
+
+Quản lý danh mục: Thêm, xóa, sửa các phân loại hàng hóa (Áo sơ mi, Quần Âu, Blazer, Phụ kiện...). Lưu thông tin: Tên, mô tả, ngày tạo, người tạo.
+
+Quản lý sản phẩm chi tiết:
+
+Thông tin lưu trữ: Mã vạch (Barcode), tên sản phẩm, giá nhập (giá gốc), giá bán lẻ, hình ảnh, chất liệu, ngày khởi tạo.
+
+Ràng buộc nghiệp vụ: Không cho phép xóa sản phẩm đã có trong bất kỳ hóa đơn nào (để đảm bảo tính toàn vẹn của báo cáo doanh thu). Chỉ cho phép "Ngừng kinh doanh" (ẩn đi).
+
+Phân quyền hiển thị: Hệ thống tự động ẩn cột "Giá nhập" và các nút "Thêm/Sửa/Xóa" khi người dùng đăng nhập là Nhân viên. Nhân viên chỉ có quyền xem danh sách và tồn kho để tư vấn.
+
+3. Phân hệ Quản lý Khách hàng
+Cơ chế thu thập dữ liệu: Hệ thống không cho phép nhân viên tạo khách hàng thủ công một cách rời rạc. Việc tạo mới chỉ diễn ra trong quá trình thanh toán.
+
+Nhận diện khách hàng: Tại quầy, nhân viên nhập SĐT khách hàng:
+
+Nếu là khách cũ: Hệ thống dùng AJAX truy xuất và tự động điền Họ tên, địa chỉ và lịch sử hạng thành viên.
+
+Nếu là khách mới: Nhân viên nhập thông tin trực tiếp tại màn hình thanh toán, hệ thống sẽ lưu mới vào DB ngay khi kết thúc đơn hàng.
+
+Lịch sử mua hàng: Xem chi tiết các hóa đơn cũ của khách hàng gồm: Tổng tiền đã chi tiêu, số lượng sản phẩm, tiền khách đưa, tiền thối lại và danh sách món đồ đã mua.
+
+4. Phân hệ Xử lý Giao dịch (POS Core)
+Đây là trung tâm của ứng dụng, yêu cầu xử lý không tải lại trang (Single Page Experience):
+
+Cơ chế thêm hàng: Nhân viên quét mã vạch bằng máy quét hoặc nhập tìm kiếm theo tên/mã sản phẩm.
+
+Xử lý Real-time (AJAX): - Khi thêm sản phẩm, dòng mới sẽ xuất hiện ngay lập tức trong bảng danh sách (Listview).
+
+Các thông số: Số lượng, Đơn giá, Thành tiền từng món, Tổng cộng hóa đơn phải tự động nhảy số khi nhân viên tăng/giảm số lượng hoặc xóa bỏ một món hàng.
+
+Hoàn tất thanh toán: - Nhập số tiền khách đưa -> Hệ thống tự tính tiền thừa.
+
+Sau khi ấn "Xác nhận thanh toán", dữ liệu được đẩy về Server để trừ tồn kho và lưu hóa đơn.
+
+Xuất hóa đơn: Hệ thống tự động tạo và hiển thị file PDF mô phỏng hóa đơn bán lẻ để in cho khách.
+
+5. Phân hệ Báo cáo & Thống kê
+Bộ lọc thời gian linh hoạt: Cho phép xem theo các mốc mặc định (Hôm nay, hôm qua, 7 ngày qua, tháng này) hoặc theo một khoảng thời gian tùy chọn (Date Range Picker).
+
+Chỉ số báo cáo: Tổng doanh thu, tổng số lượng đơn hàng, tổng số sản phẩm đã bán ra.
+
+Danh sách đơn hàng: Hiển thị danh sách hóa đơn theo thứ tự thời gian, cho phép bấm vào để xem chi tiết từng đơn hàng (Ai bán, Khách nào mua, Mua những gì).
+
+Phân quyền xem lợi nhuận: - Nhân viên: Chỉ xem được tổng doanh số (số tiền thu về).
+
+Admin: Xem thêm cột Lợi nhuận ròng (Tổng tiền bán - Tổng giá gốc).
+
+Biểu đồ trực quan: Tích hợp biểu đồ đường (doanh thu theo ngày) và biểu đồ tròn (tỷ trọng doanh số theo danh mục) bằng thư viện Chart.js.
+
+III. CAM KẾT CÔNG NGHỆ & KỸ THUẬT
+Ngôn ngữ phía Server: PHP thuần (phiên bản 8.x), thực hiện theo mô hình hướng thủ tục hoặc MVC tự viết. Tuyệt đối không sử dụng Framework (Laravel, CodeIgniter...).
+
+Cơ sở dữ liệu: MySQL, sử dụng thư viện PDO với kỹ thuật Prepared Statement để ngăn chặn SQL Injection 100%.
+
+Giao diện (Frontend): - Sử dụng Bootstrap 5 để thiết kế giao diện Responsive.
+
+Sử dụng jQuery & AJAX cho toàn bộ quá trình bán hàng và tìm kiếm.
+
+Tự viết mã CSS/JS riêng, không sử dụng Template Admin có sẵn để đảm bảo tính độc bản của đồ án.
+
+Thư viện bổ trợ: PHPMailer (gửi mail xác thực), Dompdf (tạo hóa đơn PDF), Chart.js (vẽ biểu đồ).

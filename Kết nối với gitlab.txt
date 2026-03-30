@@ -1,0 +1,50 @@
+
+git config --global user.name "Trần Hữu Nhân"
+git config --global user.email "[EMAIL_ADDRESS]"
+
+
+1. Xóa toàn bộ credential Git cũ trong Windows
+Đây là bước quan trọng nhất để loại bỏ token clone‑token.
+
+Mở Control Panel
+
+Chọn Credential Manager
+
+Chọn Windows Credentials
+
+Xóa TẤT CẢ mục liên quan đến:
+
+gitlab.duthu.net
+
+gitlab.com
+
+modern-gent
+
+bất kỳ credential Git nào lạ
+
+2. Tạo Personal Access Token (PAT) mới
+Trong GitLab:
+
+Vào User Settings → Access Tokens hoặc Project Access Tokens
+
+Tạo token mới với quyền:
+
+read_repository
+
+write_repository
+
+Copy token ngay sau khi tạo
+
+3. Đặt lại URL remote về dạng chuẩn (không chứa token)
+git remote set-url origin https://gitlab.duthu.net/S52300235/modern-gent.git
+git remote -v
+4. Cấu hình tên và email commit
+git config --global user.name "Trần Hữu Nhân"
+git config --global user.email "[EMAIL_ADDRESS]"
+5. Push để VS Code yêu cầu đăng nhập lại
+git push
+Khi được hỏi:
+
+Username: S52300235
+
+Password: dán Personal Access Token vừa tạo
